@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="title">
+      <img src="../icons/icon48.png" alt="" width="20" height="20" />
+      <h1>Download Scheduler</h1>
+    </div>
+    <div class="controls">
+      <label class="switch" title="When on, new downloads wait in a queue">
+        <input type="checkbox" id="queue-toggle" />
+        <span class="slider"></span>
+        <span class="switch-label">Queue</span>
+      </label>
+      <label class="concurrent">
+        <span>Parallel</span>
+        <select id="max-concurrent">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main id="lists">
+    <section id="section-active" hidden>
+      <h2>Downloading <span class="count" id="count-active"></span></h2>
+      <ul id="list-active"></ul>
+    </section>
+
+    <section id="section-scheduled" hidden>
+      <h2>Scheduled <span class="count" id="count-scheduled"></span></h2>
+      <ul id="list-scheduled"></ul>
+    </section>
+
+    <section id="section-queued" hidden>
+      <h2>Queued <span class="count" id="count-queued"></span></h2>
+      <ul id="list-queued"></ul>
+    </section>
+
+    <section id="section-paused" hidden>
+      <h2>Paused <span class="count" id="count-paused"></span></h2>
+      <ul id="list-paused"></ul>
+    </section>
+
+    <p id="empty" hidden>No active downloads.<br /><span class="hint">Start a download in Chrome and manage it here.</span></p>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
